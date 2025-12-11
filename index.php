@@ -13,7 +13,6 @@ $action = $_GET['action'] ?? 'tampil';
 
 switch ($action) {
 
-    // --- PESAN (CRUD) ---
     case 'tambah':
         $controller->formTambah();
         break;
