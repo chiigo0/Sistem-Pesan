@@ -1,0 +1,209 @@
+/* assets/css/style.css - COLOR & FONT UPDATED */
+:root {
+  --bg: #ffffff; /* Putih */
+  --card: #ffffff; /* Putih */
+  --primary: #970747; /* Merah Muda Tua/Maroon: Warna Utama */
+  --secondary: #970747; /* Aksen/Tombol Utama */
+  --secondary-hover: #7b0539; /* Shade lebih gelap untuk hover */
+  --secondary-light: #fef4f8; /* Background Aksi Light */
+  --danger: #dc2626; /* Merah standar untuk aksi hapus */
+  --muted: #6b7280; /* Teks Sekunder/Detail */
+  --text: #172554; /* Warna teks gelap (dibiarkan gelap agar terbaca) */
+  --border: #e5e7eb; /* Border halus */
+  --shadow: 0 4px 12px rgba(151, 7, 71, 0.08); /* Bayangan soft dari warna utama */
+}
+* {
+  box-sizing: border-box;
+  /* FONT: Gothvetica (jika terinstal), fallback ke Arial Black/Impact (Gothic-style) atau Inter (Helvetica-style) */
+  font-family: 'Gothvetica', 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+
+  /* FIX STICKY FOOTER */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+main.wrap {
+  flex-grow: 1;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+/* HEADER/TOPBAR */
+.topbar {
+  background: var(--primary); /* Merah Muda Tua */
+  color: var(--card); /* Putih */
+  padding: 15px 0; /* Padding diperbesar agar terlihat berkelas */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 0;
+  border-radius: 0;
+}
+.topbar .wrap {
+    display: block;
+    text-align: left;
+}
+.topbar h1 {
+  /* MENGHAPUS BACKGROUND PUTIH: Mengembalikan gaya header polos */
+  background: none;
+  color: white; /* Kembali ke warna putih agar kontras di latar belakang primary */
+  padding: 0;
+  border-radius: 0;
+  display: block;
+  /* Peningkatan style text */
+  margin: 0;
+  font-size: 22px; /* Ukuran lebih besar */
+  font-weight: 800; /* Lebih bold */
+  letter-spacing: 1px;
+}
+/* CARD */
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.card-header h2 {
+  font-size: 1.6rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--primary);
+}
+/* BUTTONS - Warna Merah Muda Tua */
+.btn {
+  background: var(--secondary);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 2px 4px rgba(151, 7, 71, 0.3);
+}
+.btn:hover {
+  background: var(--secondary-hover);
+  box-shadow: 0 4px 10px rgba(151, 7, 71, 0.4);
+  transform: translateY(-1px);
+}
+.btn.ghost {
+  background: var(--secondary-light);
+  color: var(--secondary);
+  border: 1px solid var(--secondary);
+  box-shadow: none;
+}
+.btn.ghost:hover {
+  background: #f8eaf1; /* Shade lebih terang dari secondary-light */
+  color: var(--secondary-hover);
+  border-color: var(--secondary-hover);
+  transform: none;
+}
+.btn.danger {
+  background: var(--danger);
+}
+.btn.danger:hover {
+  background: #b91c1c;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.4);
+}
+.btn.small {
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+/* FORMS */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+label {
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 6px;
+  display: block;
+  font-size: 14px;
+}
+input[type="text"],
+select,
+textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  width: 100%;
+}
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 1px var(--secondary);
+  outline: none;
+}
+/* TABLES */
+.table-responsive {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table thead th {
+  background: #f9fafb;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  padding: 15px 12px;
+  border-bottom: 2px solid var(--border);
+  text-align: left;
+}
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.table tbody tr:hover {
+  background: var(--secondary-light);
+}
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.muted {
+  color: var(--muted);
+  padding: 15px;
+  text-align: center;
+}
+/* FOOTER */
+.footer {
+  padding: 20px 0;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
